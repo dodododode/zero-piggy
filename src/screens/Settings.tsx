@@ -14,7 +14,7 @@ export function Settings({ data, onChange }: Props) {
     <div className="screen settings">
       <h1 className="title-sm">설정</h1>
 
-      <h2 className="label">평소 하루 지출 (0원인 날 저금통에 들어가는 금액)</h2>
+      <h2 className="label">평소 하루 지출 <small>앞으로 기록하는 0원 날부터 적용돼요</small></h2>
       <div className="chips">
         {AMOUNTS.map((a) => (
           <button key={a} className={`chip ${a === data.dailyAmount ? 'chip--on' : ''}`} onClick={() => onChange({ dailyAmount: a })}>
@@ -40,7 +40,7 @@ export function Settings({ data, onChange }: Props) {
       </div>
 
       <div className="info">
-        <p>• 0원 저금통은 실제 돈을 모으거나 보내지 않아요. 돈을 안 쓴 날을 기록하는 앱이에요.</p>
+        <p>• 0원 저금통은 실제 돈을 보관하거나 보내지 않아요. 돈을 안 쓴 날을 기록하는 앱이에요.</p>
         <p>• 기록은 이 휴대폰에만 저장돼요. 토스 앱을 지우거나 기기를 바꾸면 기록이 사라질 수 있어요.</p>
       </div>
     </div>

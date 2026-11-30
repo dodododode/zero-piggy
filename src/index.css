@@ -14,15 +14,16 @@
   -webkit-tap-highlight-color: transparent;
 }
 * { box-sizing: border-box; }
-html, body, #root { margin: 0; height: 100%; }
+html, body { margin: 0; }
+/* 높이를 화면 기준(dvh)으로 잡아서, 높이가 정해지지 않은 미리보기 창에서도 화면이 비지 않게 해요 */
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 button:focus:not(:focus-visible) { outline: none; }
 button:disabled { opacity: 0.3; cursor: default; }
 
-.app { display: flex; flex-direction: column; height: 100%; max-width: 480px; margin: 0 auto; }
-.content { flex: 1; overflow-y: auto; }
-.screen { min-height: 100%; padding: 16px 20px 16px; display: flex; flex-direction: column; }
-.loading { height: 100%; }
+.app { display: flex; flex-direction: column; min-height: max(100vh, 640px); min-height: max(100dvh, 640px); max-width: 480px; margin: 0 auto; }
+.content { flex: 1; display: flex; flex-direction: column; }
+.screen { flex: 1; padding: 16px 20px 16px; display: flex; flex-direction: column; }
+.loading { min-height: 100vh; }
 
 /* 공통 */
 .title { font-size: 26px; line-height: 1.4; font-weight: 700; margin: 24px 0 12px; }
@@ -104,7 +105,7 @@ button:disabled { opacity: 0.3; cursor: default; }
 .info p { margin: 0 0 6px; }
 
 /* 탭바 */
-.tabbar { display: flex; border-top: 1px solid var(--grey100); padding-bottom: var(--safe-bottom); background: #fff; }
+.tabbar { position: sticky; bottom: 0; z-index: 5; display: flex; border-top: 1px solid var(--grey100); padding-bottom: var(--safe-bottom); background: #fff; }
 .tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 6px; font-size: 11px; color: var(--grey600); font-weight: 600; }
 .tab__icon { display: flex; color: #b0b8c1; }
 .tab--on { color: var(--grey900); }

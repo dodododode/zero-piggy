@@ -44,8 +44,10 @@ button:disabled { opacity: 0.3; cursor: default; }
 .total { margin-top: 20px; }
 .total__label { color: var(--grey500); font-size: 15px; font-weight: 600; }
 .total__amount { font-size: 36px; font-weight: 800; margin-top: 4px; letter-spacing: -0.5px; }
-.piggy-stage { position: relative; height: 230px; width: 100%; display: flex; align-items: flex-end; justify-content: center; margin-top: 8px; }
+.piggy-stage { position: relative; height: 250px; width: 100%; display: flex; align-items: flex-end; justify-content: center; margin-top: 8px; }
 .piggy { transform-origin: 50% 100%; transition: transform 0.4s ease; }
+.piggy__art { width: 240px; height: 230px; }
+.piggy__art svg { width: 100%; height: 100%; display: block; }
 .piggy--bounce svg { animation: squash 0.5s 0.35s ease-out; }
 @keyframes squash {
   0% { transform: scale(1, 1); }
@@ -65,7 +67,7 @@ button:disabled { opacity: 0.3; cursor: default; }
   85% { transform: translateY(70px) rotateY(540deg); opacity: 1; }
   100% { transform: translateY(80px) rotateY(600deg) scale(0.6); opacity: 0; }
 }
-.sparkles { animation: twinkle 1.6s infinite ease-in-out; }
+.sparkle { animation: twinkle 1.6s infinite ease-in-out; }
 @keyframes twinkle { 50% { opacity: 0.3; } }
 .next { width: 100%; max-width: 280px; margin-top: 16px; }
 .bar { height: 8px; border-radius: 4px; background: var(--grey100); overflow: hidden; }
@@ -122,5 +124,5 @@ button:disabled { opacity: 0.3; cursor: default; }
 .toast { position: fixed; left: 20px; right: 20px; top: calc(16px + var(--toss-safe-area-top, 0px)); background: rgba(25,31,40,.88); color: #fff; padding: 14px 18px; border-radius: 14px; font-size: 15px; font-weight: 600; text-align: center; animation: fade .2s; z-index: 20; }
 
 @media (prefers-reduced-motion: reduce) {
-  .coin, .piggy--bounce svg, .sparkles { animation: none; }
+  .coin, .piggy--bounce svg, .sparkle { animation: none; }
 }

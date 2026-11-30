@@ -75,10 +75,10 @@ export interface Stage {
 
 // 모인 금액에 따라 저금통이 커지고 변신해요.
 export const STAGES: Stage[] = [
-  { min: 0, name: '빈 저금통', scale: 0.78, body: '#FFD3DA', dark: '#F5A3B1' },
-  { min: 10000, name: '아기 돼지', scale: 0.86, body: '#FFC2CD', dark: '#F28FA2' },
-  { min: 50000, name: '통통 돼지', scale: 0.96, body: '#FFB1C0', dark: '#EE7D93' },
-  { min: 100000, name: '황금 돼지', scale: 1.04, body: '#FFD45C', dark: '#E8A90C', golden: true },
+  { min: 0, name: '빈 저금통', scale: 0.82, body: '#FFD3DA', dark: '#F5A3B1' },
+  { min: 10000, name: '아기 돼지', scale: 0.88, body: '#FFC2CD', dark: '#F28FA2' },
+  { min: 50000, name: '통통 돼지', scale: 0.97, body: '#FFB1C0', dark: '#EE7D93' },
+  { min: 100000, name: '황금 돼지', scale: 1, body: '#FFD45C', dark: '#E8A90C', golden: true },
 ]
 
 export function stageOf(total: number): { stage: Stage; next?: Stage } {

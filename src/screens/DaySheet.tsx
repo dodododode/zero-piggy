@@ -8,17 +8,20 @@ interface Props {
   dailyAmount: number
   record?: DayRecord
   initialMode: 'zero' | 'spent'
+  /** 놓친 날을 0원으로 채울 때는 짧은 광고를 봐요 */
+  needsAd?: boolean
   onClose: () => void
-  onZero: () => void
+  onZero: () => void | Promise<void>
   onSpent: (amount: number, category: Category) => void
   onClear: () => void
 }
 
 /** 하루 기록 바텀시트. 오늘은 '썼어요' 입력, 지난 날은 0원/썼어요를 고르거나 지울 수 있어요. */
-export function DaySheet({ title, dailyAmount, record, initialMode, onClose, onZero, onSpent, onClear }: Props) {
+export function DaySheet({ title, dailyAmount, record, initialMode, needsAd = false, onClose, onZero, onSpent, onClear }: Props) {
   const [mode, setMode] = useState<'zero' | 'spent'>(record?.type ?? initialMode)
   const [amount, setAmount] = useState(record?.type === 'spent' ? String(record.amount) : '')
   const [category, setCategory] = useState<Category>(record?.type === 'spent' ? record.category : '식비')
+  const [busy, setBusy] = useState(false)
   const value = Math.min(Number(amount.replace(/[^0-9]/g, '')), 99_999_999)
 
   useEffect(() => {
@@ -41,7 +44,10 @@ export function DaySheet({ title, dailyAmount, record, initialMode, onClose, onZ
         </div>
 
         {mode === 'zero' ? (
-          <p className="sheet__desc">아낀 금액 {won(dailyAmount)}이 저금통에 기록돼요.</p>
+          <>
+            <p className="sheet__desc">아낀 금액 {won(dailyAmount)}이 저금통에 기록돼요.</p>
+            {needsAd && <p className="hint">놓친 날은 짧은 광고를 보고 채울 수 있어요.</p>}
+          </>
         ) : (
           <>
             <label className="amount-input">
@@ -70,10 +76,14 @@ export function DaySheet({ title, dailyAmount, record, initialMode, onClose, onZ
           <Button
             display="block"
             size="xlarge"
-            disabled={mode === 'spent' && !value}
-            onClick={() => (mode === 'zero' ? onZero() : onSpent(value, category))}
+            disabled={busy || (mode === 'spent' && !value)}
+            onClick={async () => {
+              if (mode === 'spent') return onSpent(value, category)
+              setBusy(true)
+              try { await onZero() } finally { setBusy(false) }
+            }}
           >
-            기록하기
+            {mode === 'zero' && needsAd ? (busy ? '광고 불러오는 중…' : '광고 보고 채우기') : '기록하기'}
           </Button>
           {record && <button className="text-btn" onClick={onClear}>기록 지우기</button>}
         </div>

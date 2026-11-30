@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { MiniPig } from '../components/Piggy'
 import { addDays, toKey, todayKey, won } from '../lib/date'
 import { monthZeroDays, type AppData } from '../lib/model'
+import { AdBanner } from '../components/AdBanner'
 
 const WEEK = ['일', '월', '화', '수', '목', '금', '토']
 const EDIT_DAYS = 7 // 오늘 포함 최근 7일은 눌러서 기록할 수 있어요
@@ -77,6 +78,7 @@ export function Calendar({ data, onPickDay }: { data: AppData; onPickDay: (date:
         })}
       </div>
       <p className="cal-help">최근 7일은 날짜를 눌러서 기록하거나 고칠 수 있어요</p>
+      <AdBanner />
     </div>
   )
 }

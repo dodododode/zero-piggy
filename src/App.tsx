@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { addDays, todayKey } from './lib/date'
+import { initAds, preloadRewardAd, watchRewardAd } from './lib/ads'
 import { clink, haptic } from './lib/feedback'
 import { currentPig, DEFAULT_DATA, loadData, saveData, stageIndex, STAGES, type AppData, type Category, type DayRecord } from './lib/model'
 import { IconCalendar, IconPig, IconSettings } from './components/icons'
@@ -29,6 +30,7 @@ export default function App() {
 
   useEffect(() => {
     loadData().then(setData).catch(() => setData(DEFAULT_DATA))
+    void initAds()
   }, [])
 
   const showToast = useCallback((msg: string) => {
@@ -76,7 +78,22 @@ export default function App() {
     return next
   }
 
-  const handleZero = (date: string) => {
+  /** 지난 날인데 기록이 없으면 '놓친 날'이에요. 채우려면 광고를 봐요. */
+  const needsAd = (date: string) => date !== todayKey() && !data.records[date]
+
+  const openSheet = (date: string, mode: 'zero' | 'spent') => {
+    if (needsAd(date)) void preloadRewardAd()
+    setSheet({ date, mode })
+  }
+
+  const handleZero = async (date: string) => {
+    if (needsAd(date)) {
+      const result = await watchRewardAd()
+      if (result === 'closed') {
+        showToast('광고를 끝까지 보면 채울 수 있어요')
+        return
+      }
+    }
     setRecord(date, { type: 'zero', amount: data.dailyAmount })
     if (data.sound && date === todayKey()) clink()
     if (date !== todayKey()) showToast(`${dayTitle(date)} 0원으로 기록했어요`)
@@ -110,13 +127,13 @@ export default function App() {
             data={data}
             levelUp={levelUp}
             onZero={() => handleZero(todayKey())}
-            onSpent={() => setSheet({ date: todayKey(), mode: 'spent' })}
+            onSpent={() => openSheet(todayKey(), 'spent')}
             onUndo={() => handleClear(todayKey())}
-            onFixYesterday={() => setSheet({ date: addDays(todayKey(), -1), mode: 'zero' })}
+            onFixYesterday={() => openSheet(addDays(todayKey(), -1), 'zero')}
             onNewPig={handleNewPig}
           />
         )}
-        {tab === 'calendar' && <Calendar data={data} onPickDay={(date) => setSheet({ date, mode: 'zero' })} />}
+        {tab === 'calendar' && <Calendar data={data} onPickDay={(date) => openSheet(date, 'zero')} />}
         {tab === 'settings' && <Settings data={data} onChange={(patch) => update({ ...data, ...patch })} />}
       </main>
 
@@ -147,6 +164,7 @@ export default function App() {
           dailyAmount={data.dailyAmount}
           record={data.records[sheet.date]}
           initialMode={sheet.mode}
+          needsAd={needsAd(sheet.date)}
           onClose={closeSheet}
           onZero={() => handleZero(sheet.date)}
           onSpent={(amount, category) => handleSpent(sheet.date, amount, category)}
